@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Grandpa Rowoon</title>
+
+<style>
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+padding:40px;
+color:#333;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+max-width:600px;
+margin:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:38px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff6b81;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff4757;
+}
+
+#countdown{
+font-size:22px;
+margin:20px;
+font-weight:bold;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<h2>Rowoon (Grandpa) 😌</h2>
+
+<div id="countdown"></div>
+
+<p>
+Yes yes… you're not actually that old,
+but somehow you still earned the nickname <b>Grandpa</b>. 😂
+</p>
+
+<p>
+From random conversations…  
+to teasing each other…  
+to those random moments that make absolutely no sense…
+</p>
+
+<p>
+Life would honestly be a little boring without you.
+Thanks for being my funny, annoying,
+and unexpectedly wise best friend.
+</p>
+
+<button onclick="surprise()">Open Your Surprise 🎁</button>
+
+<p id="secret" style="display:none;font-size:20px;margin-top:20px;">
+You're officially stuck with the nickname **Grandpa forever** 😌  
+Happy Birthday Rowoon 🎂
+</p>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+// Countdown
+var countDate = new Date("Apr 5, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+
+var now = new Date().getTime();
+var distance = countDate - now;
+
+var days = Math.floor(distance / (1000*60*60*24));
+var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+
+document.getElementById("countdown").innerHTML =
+"Birthday in: " + days + "d " + hours + "h " + minutes + "m ";
+
+},1000);
+
+
+// Surprise button
+function surprise(){
+document.getElementById("secret").style.display="block";
+startConfetti();
+}
+
+
+// Confetti
+var canvas = document.getElementById("confetti");
+var ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+var pieces = [];
+
+function startConfetti(){
+for(let i=0;i<150;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+4,
+d:Math.random()*50
+});
+}
+
+setInterval(drawConfetti,30);
+}
+
+function drawConfetti(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<pieces.length;i++){
+let p=pieces[i];
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+ctx.fill();
+p.y+=2;
+
+if(p.y>canvas.height){
+p.y=0;
+}
+}
+}
+
+</script>
+
+</body>
+</html>
